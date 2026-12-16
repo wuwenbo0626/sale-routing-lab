@@ -8,6 +8,19 @@ This small research-engineering project independently transcribes the weight opt
 
 **Scope:** synthetic mathematical experiments. This is not the authors' implementation, a reproduction of HST-Bench results, or evidence of improved real-world agent performance.
 
+## Source paper and our contribution
+
+**Scaling Small Agents Through Strategy Auctions** — Lisa Alazraki, William F. Shen, Yoram Bachrach, and Akhil Mathur. **ICML 2026**, PMLR 306:1706–1766. [Published paper](https://proceedings.mlr.press/v306/alazraki26a.html) · [arXiv v3](https://arxiv.org/html/2602.02751v3) · [BibTeX](references.bib).
+
+The original authors introduced **SALE (Strategy Auctions for Workload Efficiency)**. Our audit specifically targets the weight-optimization formulation displayed in **arXiv v3, Appendix D.2**, with D.3–D.4 providing surrounding context. The proceedings link identifies the publication; the versioned arXiv link identifies the formulation audited here.
+
+| Attribution | Content |
+|---|---|
+| Original paper | SALE framework and the displayed cost–value scoring and weight-optimization formulation |
+| This independent project | Synthetic unboundedness counterexamples, constraint comparisons, a simplex boundedness argument, and executable regression tests |
+
+The added constraints are our experimental modifications, not fixes claimed or endorsed by the paper's authors. This repository does not reproduce the full SALE system. When discussing this work, credit the source paper separately from this audit.
+
 ## Results at a glance
 
 For a constructed four-candidate input with equal judge scores:

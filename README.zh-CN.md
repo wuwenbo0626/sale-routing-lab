@@ -3,6 +3,19 @@
 独立重建 SALE arXiv v3 附录 D.2 的数学规划，审计自由权重的尺度退化。
 这不是作者代码，不是 HST-Bench 结果复现，也没有模型调用。
 
+## 研究来源与贡献归属
+
+本项目源于 **《Scaling Small Agents Through Strategy Auctions》**，作者为 **Lisa Alazraki、William F. Shen、Yoram Bachrach、Akhil Mathur**，发表于 **ICML 2026**（PMLR 306:1706–1766）。[正式发表页面](https://proceedings.mlr.press/v306/alazraki26a.html) · [arXiv v3 全文](https://arxiv.org/html/2602.02751v3) · [BibTeX 引用](references.bib)。
+
+原论文提出 **SALE（Strategy Auctions for Workload Efficiency）**。我们具体审计的是 **arXiv v3 附录 D.2 展示的权重优化模型**，D.3–D.4 提供相关上下文。正式会议链接用于标识论文出处；版本固定的 arXiv 链接用于标识本项目实际审计的公式。
+
+| 归属 | 内容 |
+|---|---|
+| 原论文 | SALE 框架、展示的成本–价值评分与权重优化模型 |
+| 本项目 | 合成输入上的无界反例、约束方案对照、单纯形约束下的有界性论证、可执行回归测试 |
+
+新增约束是本项目的实验性修改，并非作者提供或认可的修复方案。本项目不是完整 SALE 系统复现。求职介绍时应同时交代论文来源与我们独立完成的审计工作。
+
 ## 运行
 
 ```sh
