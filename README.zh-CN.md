@@ -1,20 +1,14 @@
 # SALE 权重优化：最小数学复现与修复
 
-独立重建 SALE arXiv v3 附录 D.2 的数学规划，审计自由权重的尺度退化。
-这不是作者代码，不是 HST-Bench 结果复现，也没有模型调用。
+SALE 根据成本和预估价值给候选 Agent 策略打分。论文附录 D.2 的权重优化模型没有限制权重的范围或总和，这留下了一个问题：在我们构造的输入上，只要不断放大评审权重，就能让目标值趋于负无穷，而选中的策略始终不变。优化分数变好了，路由决策却没有任何改善。
 
-## 研究来源与贡献归属
+本项目用最小反例复现这个问题，并比较三种约束方案：只要求权重非负，目标仍然无界；将权重限制在 [-1,1]，虽然得到有限解，却允许成本权重为负；要求权重非负且总和为 1，则能保证目标有界，并保留成本与价值的预期符号。仓库提供数学证明、可运行实验和 7 项回归测试。
 
-本项目源于 **《Scaling Small Agents Through Strategy Auctions》**，作者为 **Lisa Alazraki、William F. Shen、Yoram Bachrach、Akhil Mathur**，发表于 **ICML 2026**（PMLR 306:1706–1766）。[正式发表页面](https://proceedings.mlr.press/v306/alazraki26a.html) · [arXiv v3 全文](https://arxiv.org/html/2602.02751v3) · [BibTeX 引用](references.bib)。
+## 论文来源
 
-原论文提出 **SALE（Strategy Auctions for Workload Efficiency）**。我们具体审计的是 **arXiv v3 附录 D.2 展示的权重优化模型**，D.3–D.4 提供相关上下文。正式会议链接用于标识论文出处；版本固定的 arXiv 链接用于标识本项目实际审计的公式。
+**[Scaling Small Agents Through Strategy Auctions](https://proceedings.mlr.press/v306/alazraki26a.html)** — Lisa Alazraki、William F. Shen、Yoram Bachrach、Akhil Mathur。**ICML 2026**，PMLR 306:1706–1766。[arXiv v3 全文](https://arxiv.org/html/2602.02751v3) · [BibTeX 引用](references.bib)。
 
-| 归属 | 内容 |
-|---|---|
-| 原论文 | SALE 框架、展示的成本–价值评分与权重优化模型 |
-| 本项目 | 合成输入上的无界反例、约束方案对照、单纯形约束下的有界性论证、可执行回归测试 |
-
-新增约束是本项目的实验性修改，并非作者提供或认可的修复方案。本项目不是完整 SALE 系统复现。求职介绍时应同时交代论文来源与我们独立完成的审计工作。
+原论文提出 SALE（Strategy Auctions for Workload Efficiency）框架。我们实现了 **arXiv v3 附录 D.2 的权重优化模型**，并在此基础上构造无界反例、比较约束方案、证明单纯形约束下的有界性。
 
 ## 运行
 
@@ -59,7 +53,7 @@ k 趋于正无穷，Q 趋于负无穷。因此存在合法输入使展示形式�
 box 修复数值有界性但不保证符号语义。simplex 同时固定尺度、限制符号，但仍有局限：
 特征单位影响解；可能集中所有质量权重于单个评审；零成本权重允许忽略成本。
 保留原 min-max 目标不意味着学到了实际成功率或最优成本策略。
-这些是后续研究问题，当前项目不宣称解决。
+后续实验需要检验这些因素如何影响路由质量。
 
 ## 实测记录
 
@@ -72,18 +66,10 @@ w_c=w_j=k、w_h=0 使两候选评分同时为 -2k，证明它实际可行且无�
 完整保留求解器日志与原始状态，不把该状态当成数学不可行的证据。
 `report.json` 同时保存解析诊断。没有参与约束的零特征权重可能为 null。
 
-## 求职表达（以实际执行报告为准）
-
-项目定位：论文数学建模审计与可复现优化实验。
-可展示的能力：从论文转写 MILP、构造可行下降方向、解释 big-M、设计约束对照、
-保存模型与求解日志、用回归测试验证修复。
-不可宣称：推翻整篇论文、复现作者模型收益、提高真实 Agent 成功率或降低线上成本。
-
-## 来源与证据边界
+## 参考资料
 
 - [论文 v3，附录 D.2–D.4](https://arxiv.org/html/2602.02751v3)
 - [正式会议页面](https://proceedings.mlr.press/v306/alazraki26a.html)
 - [作者数据仓库](https://github.com/facebookresearch/hst-bench)
 
-2026-12-16 核查：公开仓库目录显示数据与补全脚本，未见权重优化实现。
-未核查作者私有代码，未将本实现称为官方实现。原论文与数据的权利属于原作者。
+当前实验使用合成输入隔离权重优化问题；修复方案在 HST-Bench 上的实际收益有待验证。仓库代码与文档采用 MIT 许可，原论文与数据保留各自的许可。
