@@ -1,0 +1,114 @@
+{
+  "scope": "Synthetic mathematical audit only; no LLM or HST-Bench reproduction",
+  "source": "https://arxiv.org/html/2602.02751v3",
+  "pulp_version": "3.3.0",
+  "cases": {
+    "equal_judgments": [
+      {
+        "mode": "original",
+        "status": "Unbounded",
+        "big_m": 10000
+      },
+      {
+        "mode": "nonnegative",
+        "status": "Unbounded",
+        "big_m": 10000
+      },
+      {
+        "mode": "box",
+        "status": "Optimal",
+        "big_m": 10000,
+        "objective": -7.0,
+        "weights": [
+          -1.0,
+          null,
+          1.0
+        ],
+        "selected": [
+          3
+        ]
+      },
+      {
+        "mode": "simplex",
+        "status": "Optimal",
+        "big_m": 7,
+        "objective": -3.0,
+        "weights": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "selected": [
+          0
+        ]
+      }
+    ],
+    "distinct_scores": [
+      {
+        "mode": "original",
+        "status": "Infeasible",
+        "big_m": 10000
+      },
+      {
+        "mode": "nonnegative",
+        "status": "Unbounded",
+        "big_m": 10000
+      },
+      {
+        "mode": "box",
+        "status": "Optimal",
+        "big_m": 10000,
+        "objective": -6.0,
+        "weights": [
+          -1.0,
+          null,
+          1.0
+        ],
+        "selected": [
+          1
+        ]
+      },
+      {
+        "mode": "simplex",
+        "status": "Optimal",
+        "big_m": 6,
+        "objective": -4.0,
+        "weights": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "selected": [
+          1
+        ]
+      }
+    ]
+  },
+  "analytical_diagnostics": {
+    "equal_judgments": "Unbounded for original and nonnegative: w_j=k, all other weights=0 gives every score -3k.",
+    "distinct_scores": "Unbounded for original and nonnegative: w_c=w_j=k, w_h=0 gives scores k-3k=2k-4k=-2k. All big-M constraints hold. A solver Infeasible status conflicts with this certificate and must not be interpreted as mathematical infeasibility.",
+    "unused_weights": "null means an unused zero-feature weight was eliminated/not assigned by the solver; it is not a learned numerical value."
+  },
+  "ray_checks": [
+    {
+      "k": 1,
+      "Q": -3,
+      "feasible": true
+    },
+    {
+      "k": 100,
+      "Q": -300,
+      "feasible": true
+    },
+    {
+      "k": 10000,
+      "Q": -30000,
+      "feasible": true
+    },
+    {
+      "k": 1000000000,
+      "Q": -3000000000,
+      "feasible": true
+    }
+  ]
+}

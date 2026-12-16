@@ -1,0 +1,22 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - [local executable and temporary paths redacted]
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 11 COLUMNS
+At line 37 RHS
+At line 44 BOUNDS
+At line 51 ENDATA
+Problem MODEL has 6 rows, 6 columns and 20 elements
+Coin0008I MODEL read with 0 errors
+seconds was changed from 1e+100 to 30
+threads was changed from 0 to 1
+Option for timeMode changed from cpu to elapsed
+Continuous objective value is -20000 - 0.00 seconds
+Cgl0007I Continuous relaxation is unbounded!
+Pre-processing says infeasible or unbounded
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.00   (Wallclock seconds):       0.00
+
